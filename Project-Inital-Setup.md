@@ -1,14 +1,14 @@
-# Both
+### Both
 #### Prerequisites
 - GIT
 
-# Angular Setup (Frontend)
+### Angular Setup (Frontend)
 #### Prerequisites
 - NodeJS
 - npm
 
 
-# Django Setup (Backend)
+### Django Setup (Backend)
 #### Prerequisites
 - Python
 - Pip 
