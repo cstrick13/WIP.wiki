@@ -3,3 +3,8 @@
 - Click on "Toggle Light-Dark" to toggle to either light or dark mode
 
 ![image](https://github.com/user-attachments/assets/e670d7e4-c509-4421-8c8e-db84e52b11f7)
+
+
+
+
+![image](https://github.com/user-attachments/assets/af7749a6-224d-495a-914f-79cbafc8b1d2)
