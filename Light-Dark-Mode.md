@@ -1,7 +1,7 @@
 
 
 
-## How to toggle Light/Dark Mode
+### How to toggle Light/Dark Mode
 - Click on user's header (located bottom left)
 - Click on "Toggle Light-Dark" to toggle to either light or dark mode
 
