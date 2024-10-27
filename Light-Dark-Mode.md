@@ -1,3 +1,11 @@
+Prerequisites
+
+    node.js
+    angular
+    django
+    python virtual environment
+
+
 ## How to toggle Light/Dark Mode
 - Click on user's header (located bottom left)
 - Click on "Toggle Light-Dark" to toggle to either light or dark mode
