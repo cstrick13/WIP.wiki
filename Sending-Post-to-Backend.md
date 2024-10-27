@@ -7,10 +7,14 @@
 ### Sending Posts to Backend
 * For a user to post and store those posts, we require that the post be sent to the backend database.
 * When a user clicks the button for either the home screen or the post modal, the data will be sent to the database.
+![image](https://github.com/user-attachments/assets/7511e71f-7ad4-4469-b6a7-e4db535184e5)
+
 
 
 ### Additional Features
 * The modal can now be scrolled up and down through. The modal has also been readjusted to be seen more clearly.
+![image](https://github.com/user-attachments/assets/4435fdf5-a007-4f1e-9aed-5a757a585e23)
+
 
 * Both post options clear the text after posting.
 ![image](https://github.com/user-attachments/assets/f464e223-5474-466e-a889-a199f04a9f66)
