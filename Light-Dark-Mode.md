@@ -1,9 +1,4 @@
-Prerequisites
 
-    node.js
-    angular
-    django
-    python virtual environment
 
 
 ## How to toggle Light/Dark Mode
