@@ -16,8 +16,6 @@ The changeTheme() function changes the main html 'data-bs-theme' to either light
 
 ![image](https://github.com/user-attachments/assets/c2e9b8e4-3f48-4a8f-a671-abd97d9bb3cc)
 
-![image](https://github.com/user-attachments/assets/d30518a4-abe6-4443-9bb4-20eb859e85a0)
-
 The 'data-bs-theme' attribute changes the default bootstrap color values to what is set in the main css file.
 
 ![image](https://github.com/user-attachments/assets/38e9f1db-78fc-4b40-b211-123e860e1681)
