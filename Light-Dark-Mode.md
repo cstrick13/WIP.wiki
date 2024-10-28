@@ -9,6 +9,7 @@
 
 ### What does it do under the hood?
 Whenever the toggle button is clicked, it runs the changeTheme() function in JavaScript.
+
 The changeTheme() function changes the main html 'data-bs-theme' to either light or dark depending what it is currently set as.
 
 ![image](https://github.com/user-attachments/assets/af7749a6-224d-495a-914f-79cbafc8b1d2)
