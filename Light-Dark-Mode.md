@@ -1,5 +1,6 @@
-
-
+### Prerequisites
+- node.js
+- angular
 
 ### How to toggle Light/Dark Mode
 - Click on user's header (located bottom left)
