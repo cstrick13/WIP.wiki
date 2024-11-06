@@ -1,5 +1,3 @@
-# Endpoints Documentation
-
 ## getRelevantFeed
 
 Description:
