@@ -118,7 +118,7 @@ These endpoints are intended to streamline feed customization by focusing on use
 
 Here’s documentation for the getSimilarUsers endpoint at api/get-similar-users:
 
-### get-similar-users
+## get-similar-users
 
 Description: Fetches a list of up to 4 random users who share similar interests with a specified user.
 
