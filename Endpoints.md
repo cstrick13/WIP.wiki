@@ -1,6 +1,6 @@
-Endpoints Documentation
+# Endpoints Documentation
 
-1. getRelevantFeed
+## getRelevantFeed
 
 Description:
 
@@ -57,7 +57,7 @@ If the request method is not POST, the endpoint returns:
 
 "Failed to Get. Not POST."
 
-2. getFollowingFeed
+## getFollowingFeed
 
 Description:
 
@@ -115,3 +115,73 @@ If the request method is not POST, the endpoint returns:
 "Failed to Get. Not POST."
 
 These endpoints are intended to streamline feed customization by focusing on user interests and social connections, ensuring personalized and relevant content delivery.
+
+Here’s documentation for the getSimilarUsers endpoint at api/get-similar-users:
+
+### get-similar-users
+
+Description: Fetches a list of up to 4 random users who share similar interests with a specified user.
+
+Endpoint
+ 
+/api/get-similar-users
+
+Method
+
+    GET
+
+Request Body
+
+	•	JSON body containing the following:
+	•	userid: (integer) — The unique identifier of the user whose preferences will be used to find similar users.
+Example:
+
+{
+    "userid": 123
+}
+
+
+
+Response
+
+	•	Success Response (200 OK):
+	•	Returns a JSON array containing up to 4 randomly selected users who have similar interests to the specified user.
+Example Response:
+
+[
+    {
+        "id": 124,
+        "username": "user1",
+        "selectedInterests": ["hiking", "photography"]
+    },
+    {
+        "id": 125,
+        "username": "user2",
+        "selectedInterests": ["photography", "traveling"]
+    }
+]
+
+Each user object includes:
+	•	id: (integer) — The unique identifier of the user.
+	•	username: (string) — The username of the user.
+	•	selectedInterests: (list of strings) — The list of interests selected by the user.
+
+	•	Error Responses:
+	•	400 Bad Request: Returned when the userid is missing in the request body.
+	•	Example: { "error": "User ID is required." }
+	•	404 Not Found: Returned when no user with the specified userid is found.
+	•	Example: { "error": "User not found." }
+	•	405 Method Not Allowed: Returned when the request method is not GET.
+	•	Example: { "error": "Failed to Get. Not POST." }
+
+Implementation Details
+
+	•	Retrieves the specified user’s preferences based on userid.
+	•	Filters all users to find those with at least one matching interest with the specified user.
+	•	Randomly selects up to 4 users from the filtered list.
+	•	Returns the selected users’ details in JSON format.
+
+Notes
+
+	•	Ensure that the selectedInterests field exists for each user object to avoid iteration issues.
+	•	The randomization is applied each time, so different users may appear in successive requests.
