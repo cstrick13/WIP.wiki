@@ -239,7 +239,7 @@ Notes
 
 	•	The search is case-insensitive, and partial matches in usernames will be returned.
 
-### search-posts
+## search-posts
 
 Searches for posts whose content contains a specified search query.
 
