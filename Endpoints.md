@@ -114,7 +114,6 @@ If the request method is not POST, the endpoint returns:
 
 These endpoints are intended to streamline feed customization by focusing on user interests and social connections, ensuring personalized and relevant content delivery.
 
-Here’s documentation for the getSimilarUsers endpoint at api/get-similar-users:
 
 ## get-similar-users
 
@@ -183,3 +182,129 @@ Notes
 
 	•	Ensure that the selectedInterests field exists for each user object to avoid iteration issues.
 	•	The randomization is applied each time, so different users may appear in successive requests.
+
+Here’s the documentation for the searchUsers and searchPosts endpoints:
+
+## search-users
+
+Searches for users whose usernames contain a specified search query.
+
+Request Method
+
+	•	GET
+
+Request Body
+
+	•	JSON body containing the following:
+	•	search_query: (string) — A substring to search within usernames.
+Example:
+
+{
+    "search_query": "john"
+}
+
+
+
+Response
+
+	•	Success Response (200 OK):
+	•	Returns a JSON array of users whose usernames contain the specified search query.
+Example Response:
+
+[
+    {
+        "id": 101,
+        "username": "john_doe",
+        "selectedInterests": ["reading", "coding"]
+    },
+    {
+        "id": 102,
+        "username": "johnny",
+        "selectedInterests": ["gaming", "traveling"]
+    }
+]
+
+Each user object includes:
+	•	id: (integer) — The unique identifier of the user.
+	•	username: (string) — The username of the user.
+	•	selectedInterests: (list of strings) — The list of interests selected by the user.
+
+	•	Error Responses:
+	•	400 Bad Request: Returned if search_query is missing from the request.
+	•	Example: { "error": "Search query is required." }
+	•	405 Method Not Allowed: Returned if the request method is not GET.
+	•	Example: { "error": "Failed to Get. Not GET." }
+
+Notes
+
+	•	The search is case-insensitive, and partial matches in usernames will be returned.
+
+### search-posts
+
+Searches for posts whose content contains a specified search query.
+
+Request Method
+
+	•	GET
+
+Path Parameters
+
+	•	None
+
+Query Parameters
+
+	•	None
+
+Request Body
+
+	•	JSON body containing the following:
+	•	search_query: (string) — A substring to search within post content.
+Example:
+
+{
+    "search_query": "summer"
+}
+
+
+
+Response
+
+	•	Success Response (200 OK):
+	•	Returns a JSON array of posts whose content contains the specified search query.
+Example Response:
+
+[
+    {
+        "id": 201,
+        "content": "Enjoying the summer vibes!",
+        "author": {
+            "id": 101,
+            "username": "jane_doe"
+        }
+    },
+    {
+        "id": 202,
+        "content": "Looking forward to summer vacation!",
+        "author": {
+            "id": 102,
+            "username": "john_smith"
+        }
+    }
+]
+
+Each post object includes:
+	•	id: (integer) — The unique identifier of the post.
+	•	content: (string) — The content of the post.
+	•	author: (object) — Contains information about the user who posted:
+	•	id: (integer) — The user’s ID.
+	•	username: (string) — The user’s username.
+
+	•	Error Responses:
+	•	400 Bad Request: Returned if search_query is missing from the request.
+	•	Example: { "error": "Search query is required." }
+	•	405 Method Not Allowed: Returned if the request method is not GET.
+	•	Example: { "error": "Failed to Get. Not GET." }
+
+Notes
+
+	•	The search is case-insensitive, and partial matches in post content will be returned.
