@@ -308,3 +308,114 @@ Each post object includes:
 Notes
 
 	•	The search is case-insensitive, and partial matches in post content will be returned.
+
+## create-replies
+
+Creates a reply for a specified post with user content.
+
+Request Method
+
+	•	POST
+
+Path Parameters
+
+	•	None
+
+Query Parameters
+
+	•	None
+
+Request Body
+
+	•	JSON body containing the following:
+	•	post_id: (integer) — The unique identifier of the post to which the reply is being added.
+	•	userid: (string) — The unique identifier of the user creating the reply.
+	•	content: (string) — The text content of the reply.
+Example:
+
+{
+    "post_id": 29,
+    "userid": "grlZYJ7E8RaDDZG7dPFDNOOhy163",
+    "content": "He's right you know. Truer words have never been said."
+}
+
+
+
+Response
+
+	•	Success Response (200 OK):
+	•	Returns a JSON object confirming that the reply was successfully added.
+Example Response:
+
+{
+    "success": true,
+    "message": "Reply added successfully"
+}
+
+
+	•	Error Responses:
+	•	400 Bad Request: Returned if validation of the reply data fails.
+	•	Example: { "success": false, "message": "Failed to add reply", "errors": { ... } }
+	•	405 Method Not Allowed: Returned if the request method is not POST.
+	•	Example: { "success": false, "message": "Failed to add reply. Not a POST request" }
+
+## get-replies-from-post
+
+Retrieves all replies for a specified post.
+
+Request Method
+
+	•	GET
+
+Path Parameters
+
+	•	None
+
+Query Parameters
+
+	•	None
+
+Request Body
+
+	•	JSON body containing the following:
+	•	post_id: (integer) — The unique identifier of the post whose replies are being requested.
+Example:
+
+{
+    "post_id": 29
+}
+
+
+
+Response
+
+	•	Success Response (200 OK):
+	•	Returns a JSON array of replies associated with the specified post.
+Example Response:
+
+[
+    {
+        "id": 301,
+        "post": 29,
+        "userid": "grlZYJ7E8RaDDZG7dPFDNOOhy163",
+        "content": "He's right you know. Truer words have never been said."
+    },
+    {
+        "id": 302,
+        "post": 29,
+        "userid": "kfl32UIQ8K9pLJ6r5EFq6MRhq100",
+        "content": "Absolutely agree!"
+    }
+]
+
+Each reply object includes:
+	•	id: (integer) — The unique identifier of the reply.
+	•	post: (integer) — The ID of the post the reply is associated with.
+	•	userid: (string) — The ID of the user who created the reply.
+	•	content: (string) — The text content of the reply.
+
+	•	Error Responses:
+	•	404 Not Found: Returned if the post with the specified post_id does not exist.
+	•	Example: { "error": "Post not found" }
+	•	405 Method Not Allowed: Returned if the request method is not GET.
+	•	Example: { "error": "Failed to Get. Not GET." }
