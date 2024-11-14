@@ -1,4 +1,8 @@
-Overview
+Prerequisites
+
+    node.js
+    angular
+
 
 This code defines the HTML structure and layout for displaying a social media-style post and its associated replies. It utilizes Angular directives, Material UI components, and conditional rendering to present the data dynamically. The layout consists of two primary sections:
 
