@@ -33,4 +33,30 @@ Function that "fetches" all the post from the Django database. The getAllPosts f
 ![image](https://github.com/user-attachments/assets/8f91f866-23c8-4c5d-9714-0e3e50aec482)
 
 #### getPost
- 
+Function that filters the list of posts to find one that matches the passed postId given at initialization. 
+
+![image](https://github.com/user-attachments/assets/fa547487-21d0-4f40-8d23-dc0c4820827b)
+
+#### fetchReplies
+Function that "fetches" all the replies from the Django database. The getAllReplies function is referenced from sharedService.ts located in the root of the project files. That function (getAllReplies), retrieves all the replies from replies url in django database. The fetchReplies function take those responses (replies) and filters them to those that belong to the postId. It then maps the usernames to the replies since the django database do not have the two together.
+
+![image](https://github.com/user-attachments/assets/f508fa71-f581-4224-8b1d-17f27bf67f7d)
+
+![image](https://github.com/user-attachments/assets/e49eecca-a44e-483a-9b74-b28b55d9c0ec)
+
+#### fetchUsers
+Function that "fetches" all the users from the Django database. The getAllUsers function is referenced from sharedService.ts located in the root of the project files. That function (getAllUsers), retrieves all users from users url in django database. The fetchUsers function take those responses (users) and maps the usernames to the replies since the django database do have two and two together. It then maps the usernames to the replies since the django database do not have the two together.
+
+![image](https://github.com/user-attachments/assets/d272d045-0165-4804-941e-afc4cfe11ea9)
+
+![image](https://github.com/user-attachments/assets/8e3cd564-8db5-420f-a275-b2f537aafc15)
+
+#### mapUsernamesToReplies
+Function that maps the username of each user to corresponding replies in the filteredReplies array based on the userid.
+
+![image](https://github.com/user-attachments/assets/e87579fe-7fb8-4aea-97f9-1733911ed8e3)
+
+
+
+
+
